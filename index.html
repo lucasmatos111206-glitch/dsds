@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark">
+<title>Plan d'Action Personnalisé — William</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --border: rgba(255,255,255,0.07);
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --text: #e8e4dd;
+    --muted: #7a7570;
+    --accent: rgba(201,168,76,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; background-color: #0a0a0a; }
+
+  body {
+    background-color: #0a0a0a; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-weight: 300;
+    line-height: 1.7; overflow-x: hidden; -webkit-tap-highlight-color: transparent;
+  }
+
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding: 80px 24px 60px;
+    position: relative; overflow: hidden; background-color: #0a0a0a;
+  }
+
+  .hero::before {
+    content: ''; position: absolute; top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label { font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 10vw, 88px); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 8px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 10vw, 88px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; color: var(--gold2); margin-bottom: 40px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.5s; }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 480px; line-height: 1.8; border-left: 1px solid var(--gold); padding-left: 20px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.7s; }
+  .hero-date { margin-top: 48px; font-size: 11px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; opacity: 0; animation: fadeUp 0.8s ease forwards 0.9s; }
+
+  .scroll-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeUp 0.8s ease forwards 1.2s; }
+  .scroll-hint span { font-size: 10px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollLine 2s ease-in-out infinite; }
+  @keyframes scrollLine { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  section { padding: 80px 24px; max-width: 720px; margin: 0 auto; background-color: #0a0a0a; }
+  .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 5vw, 42px); font-weight: 300; line-height: 1.2; margin-bottom: 40px; letter-spacing: -0.01em; }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .divider { width: 100%; height: 1px; background-color: rgba(255,255,255,0.07); }
+
+  .bilan-grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .bilan-item { background-color: #111111; padding: 24px; transition: background 0.3s; }
+  .bilan-item:hover { background-color: #161616; }
+  .bilan-item .label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .bilan-item p { font-size: 14px; color: var(--text); line-height: 1.7; opacity: 0.85; }
+
+  .obstacles-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .obstacle { background-color: #111111; padding: 28px 24px; display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: start; transition: background 0.3s; cursor: default; }
+  .obstacle:hover { background-color: #161616; }
+  .obstacle-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: rgba(201,168,76,0.25); line-height: 1; padding-top: 2px; transition: color 0.3s; }
+  .obstacle:hover .obstacle-num { color: var(--gold); }
+  .obstacle-title { font-size: 13px; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 8px; color: var(--text); }
+  .obstacle-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .axes-grid { display: flex; flex-direction: column; gap: 16px; }
+  .axe-card { border: 1px solid var(--border); background-color: #111111; padding: 28px; position: relative; overflow: hidden; transition: border-color 0.3s, background 0.3s; }
+  .axe-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--gold); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s ease; }
+  .axe-card:hover { border-color: rgba(201,168,76,0.3); background-color: #161616; }
+  .axe-card:hover::before { transform: scaleY(1); }
+  .axe-num { font-size: 10px; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .axe-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; margin-bottom: 16px; line-height: 1.3; }
+  .axe-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .plan-steps { display: flex; flex-direction: column; }
+  .plan-step { padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .plan-step:last-child { border-bottom: none; }
+  .step-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+  .step-icon { width: 36px; height: 36px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+  .step-title { font-size: 14px; font-weight: 500; padding-top: 8px; }
+  .step-body { font-size: 13px; color: var(--muted); line-height: 1.7; padding-left: 52px; }
+  .step-tag { display: inline-block; margin-left: 52px; margin-top: 8px; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); background: var(--accent); padding: 4px 10px; }
+
+  .diff-section { background-color: #111111; padding: 80px 24px; }
+  .diff-inner { max-width: 720px; margin: 0 auto; background-color: #111111; }
+  .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-top: 40px; }
+  .diff-item { background-color: #161616; padding: 24px 20px; }
+  .diff-item-title { font-size: 12px; font-weight: 500; color: var(--gold2); margin-bottom: 8px; letter-spacing: 0.05em; }
+  .diff-item p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .next-section { padding: 100px 24px; text-align: center; max-width: 600px; margin: 0 auto; }
+  .next-icon { width: 64px; height: 64px; border: 1px solid rgba(201,168,76,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 32px; font-size: 22px; }
+  .next-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 5vw, 40px); font-weight: 300; margin-bottom: 24px; line-height: 1.2; }
+  .next-body { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 40px; }
+  .next-box { border: 1px solid rgba(201,168,76,0.2); background-color: rgba(201,168,76,0.08); padding: 28px; text-align: left; font-size: 14px; line-height: 1.7; color: var(--text); opacity: 0.9; }
+
+  footer { background-color: #0a0a0a; border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    html, body { background-color: #0a0a0a; }
+    section { padding: 60px 20px; background-color: #0a0a0a; }
+    .hero { padding: 100px 20px 60px; background-color: #0a0a0a; }
+    .diff-section { padding: 60px 20px; background-color: #111111; }
+    .diff-inner { background-color: #111111; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .diff-item { background-color: #161616; }
+    .axe-card { padding: 22px 18px; background-color: #111111; }
+    .bilan-item { padding: 20px 18px; background-color: #111111; }
+    .obstacle { padding: 22px 18px; grid-template-columns: 36px 1fr; gap: 14px; background-color: #111111; }
+    .obstacle-num { font-size: 28px; }
+    .step-body { padding-left: 0; margin-top: 8px; }
+    .step-tag { margin-left: 0; }
+    .plan-step { padding: 20px 0; }
+    .next-section { padding: 70px 20px; background-color: #0a0a0a; }
+    .next-box { padding: 22px 18px; }
+    footer { background-color: #0a0a0a; }
+  }
+  @media (prefers-color-scheme: dark) { html, body { background-color: #0a0a0a; } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Bilan · Plan personnalisé · 2025</div>
+  <div class="hero-title">Plan d'action <em>personnalisé</em></div>
+  <div class="hero-name">William</div>
+  <p class="hero-sub">Basé sur notre échange. Ce document explique pourquoi ton kilo sur le mois n'est que le début d'un problème plus profond — et ce qu'il faut vraiment mettre en place.</p>
+  <div class="hero-date">Confidentiel · Document personnalisé</div>
+  <div class="scroll-hint"><span>Explorer</span><div class="scroll-line"></div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 01 — DIAGNOSTIC -->
+<section class="reveal">
+  <div class="section-label">01 — Diagnostic</div>
+  <h2 class="section-title">Ce qui se passe <em>vraiment</em></h2>
+
+  <div class="bilan-grid">
+    <div class="bilan-item">
+      <div class="label">Le constat</div>
+      <p>+1 kg sur un mois en prise de masse, c'est peu. Ce n'est pas forcément du muscle — ça peut être de l'eau, de la graisse, ou les deux. Sans suivi précis, impossible de savoir ce que tu as réellement construit sur ce mois.</p>
+    </div>
+    <div class="bilan-item">
+      <div class="label">Le problème principal</div>
+      <p>Tu ne manges pas assez. Tu te concentres sur les aliments "protéinés" — mais la prise de masse demande un excédent calorique réel et calculé. Manger des sources de protéines sans atteindre un surplus suffisant, c'est travailler pour rien : ton corps n'a pas le carburant pour construire du muscle.</p>
+    </div>
+    <div class="bilan-item">
+      <div class="label">Le piège de l'entraînement des potes</div>
+      <p>Suivre le programme de tes potes, c'est suivre un plan conçu pour leur morphologie, leur niveau, leurs points faibles — pas les tiens. Ce qui fonctionne pour eux peut être exactement ce qu'il ne te faut pas.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 — LES FREINS -->
+<section class="reveal">
+  <div class="section-label">02 — Les freins</div>
+  <h2 class="section-title">Ce qui <em>limite</em> ta progression</h2>
+
+  <div class="obstacles-list">
+
+    <div class="obstacle">
+      <div class="obstacle-num">1</div>
+      <div>
+        <div class="obstacle-title">Un apport calorique insuffisant pour prendre de la masse</div>
+        <p class="obstacle-desc">La prise de masse musculaire exige un excédent calorique précis — généralement entre 200 et 400 kcal au-dessus de ton maintien. En dessous, ton corps n'a pas les ressources pour synthétiser du muscle, même si tu t'entraînes dur. Manger peu avec des aliments sains te maintient, mais ne te fait pas grossir.</p>
+      </div>
+    </div>
+
+    <div class="obstacle">
+      <div class="obstacle-num">2</div>
+      <div>
+        <div class="obstacle-title">Des macros mal réparties, pas juste "protéinées"</div>
+        <p class="obstacle-desc">Se focaliser sur les protéines sans maîtriser les glucides et les lipides, c'est gérer une partie du problème. Les glucides sont le carburant principal de l'entraînement et de la récupération — les sous-estimer sabote directement la qualité des séances et la synthèse musculaire post-effort.</p>
+      </div>
+    </div>
+
+    <div class="obstacle">
+      <div class="obstacle-num">3</div>
+      <div>
+        <div class="obstacle-title">Un programme qui n'est pas fait pour toi</div>
+        <p class="obstacle-desc">Copier l'entraînement de tes potes ignore ta morphologie, tes groupes musculaires en retard, ton niveau de récupération et tes objectifs précis. Un programme générique produit des résultats génériques — et souvent des déséquilibres musculaires qui freinent la progression à moyen terme.</p>
+      </div>
+    </div>
+
+    <div class="obstacle">
+      <div class="obstacle-num">4</div>
+      <div>
+        <div class="obstacle-title">Aucun indicateur pour piloter la prise de masse</div>
+        <p class="obstacle-desc">Sans suivi du poids semaine par semaine, des mensurations et des performances en séance, tu ne sais pas si tu prends du muscle ou de la graisse. Et sans cette information, tu ne peux pas ajuster — ni le surplus calorique, ni le volume d'entraînement.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 — LES LEVIERS -->
+<section class="reveal">
+  <div class="section-label">03 — Les leviers</div>
+  <h2 class="section-title">Ce qu'il faut <em>construire</em> pour toi</h2>
+
+  <div class="axes-grid">
+
+    <div class="axe-card">
+      <div class="axe-num">Levier 01</div>
+      <div class="axe-title">Calculer ton surplus calorique réel</div>
+      <div class="axe-body">Trouver ton maintien, puis ajouter un excédent contrôlé — suffisant pour construire du muscle, pas assez pour prendre trop de gras. Ce chiffre est propre à ton métabolisme et à ton niveau d'activité. Il devra s'ajuster toutes les 2-3 semaines selon la façon dont ton poids évolue réellement.</div>
+    </div>
+
+    <div class="axe-card">
+      <div class="axe-num">Levier 02</div>
+      <div class="axe-title">Structurer les macros autour de ta prise de masse</div>
+      <div class="axe-body">Protéines suffisantes pour la synthèse musculaire, glucides pour alimenter les séances et la récupération, lipides pour les hormones. Ces trois curseurs doivent être ajustés ensemble — en fonction de ton poids de corps, pas d'une règle générique. C'est ça qui transforme les calories en muscle plutôt qu'en gras.</div>
+    </div>
+
+    <div class="axe-card">
+      <div class="axe-num">Levier 03</div>
+      <div class="axe-title">Un programme conçu pour ta morphologie et tes points faibles</div>
+      <div class="axe-body">Identifier tes groupes musculaires en retard, ta récupération, ta tolérance au volume — et construire un programme autour. Le but n'est pas de t'entraîner comme tes potes, c'est de maximiser ce que TON corps peut produire avec la bonne stimulation, dans le bon ordre, avec la bonne fréquence.</div>
+    </div>
+
+    <div class="axe-card">
+      <div class="axe-num">Levier 04</div>
+      <div class="axe-title">Distinguer ce qui prend du muscle de ce qui prend du gras</div>
+      <div class="axe-body">Suivi du poids par moyenne hebdomadaire, mesures corporelles régulières, et progression des charges en séance. Ces trois données ensemble te disent si tu construis du muscle ou si tu grossis juste. Sans elles, impossible de savoir si ton surplus est bien calibré ou s'il faut l'ajuster.</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 — PLAN -->
+<section class="reveal">
+  <div class="section-label">04 — Actions</div>
+  <h2 class="section-title">Par où <em>commencer</em></h2>
+
+  <div class="plan-steps">
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">📊</div>
+        <div class="step-title">Calculer ton maintien calorique et définir le surplus</div>
+      </div>
+      <div class="step-body">Avant tout le reste. Ce chiffre est la base. Un surplus trop faible = pas de prise de masse. Un surplus trop élevé = trop de gras pris. Le bon calibrage, c'est ce qui change tout.</div>
+      <div class="step-tag">Priorité n°1</div>
+    </div>
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">🥩</div>
+        <div class="step-title">Répartir les macros de façon précise</div>
+      </div>
+      <div class="step-body">Protéines, glucides, lipides — chaque gramme a un rôle. Une fois le total calorique défini, la répartition des macros détermine la qualité de la prise : plus de muscle, moins de gras. C'est ce niveau de précision qui sépare une vraie prise de masse d'une prise de poids non maîtrisée.</div>
+      <div class="step-tag">Précision indispensable</div>
+    </div>
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">🏋️</div>
+        <div class="step-title">Construire un programme adapté à ta morphologie</div>
+      </div>
+      <div class="step-body">Identifier tes points forts et tes points faibles musculaires, puis structurer les séances en conséquence : fréquence, volume, choix des exercices, ordre. Ce programme évolue avec toi — il n'est jamais figé.</div>
+      <div class="step-tag">Sur-mesure requis</div>
+    </div>
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">📈</div>
+        <div class="step-title">Mettre en place un suivi pour piloter la progression</div>
+      </div>
+      <div class="step-body">Poids hebdomadaire en moyenne, mensurations toutes les 3-4 semaines, charges notées à chaque séance. Ces données te disent exactement ce qui se passe — et permettent d'ajuster avant de perdre des semaines à avancer dans la mauvaise direction.</div>
+      <div class="step-tag">Ajustement continu</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 05 — LONG TERME -->
+<div class="diff-section reveal">
+  <div class="diff-inner">
+    <div class="section-label">05 — Ce qui change tout</div>
+    <h2 class="section-title">Prise de masse <em>maîtrisée</em></h2>
+    <p style="font-size:14px; color: var(--muted); max-width: 560px; line-height: 1.8; margin-bottom: 0;">1 kg sur un mois sans savoir ce que c'est — c'est autant du hasard que du résultat. Une prise de masse efficace, ça se pilote. Chaque semaine.</p>
+
+    <div class="diff-grid">
+      <div class="diff-item">
+        <div class="diff-item-title">Manger protéiné ≠ prendre du muscle</div>
+        <p>Sans excédent calorique suffisant, les protéines servent à maintenir — pas à construire. Le surplus calorique est le déclencheur. Les protéines sont le matériau.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-item-title">Le programme de tes potes n'est pas le tien</div>
+        <p>Même objectif, morphologies différentes, niveaux différents, points faibles différents. Un programme universel produit des résultats universels — c'est-à-dire moyens.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-item-title">Sans suivi, tu construis en aveugle</div>
+        <p>Prendre 1 kg par mois peut être parfait ou catastrophique selon ce que ce kilo contient. Seul un suivi régulier te le dit — et te permet d'agir avant qu'il soit trop tard.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-item-title">Chaque corps répond différemment</div>
+        <p>Ton métabolisme, ta tolérance au volume, ta récupération — ce sont des paramètres qui t'appartiennent. Les ignorer, c'est avancer avec la moitié des informations.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SUITE -->
+<div style="background-color: #0a0a0a;">
+  <div class="next-section reveal">
+    <div class="next-icon">→</div>
+    <h2 class="next-title">La suite</h2>
+    <p class="next-body">Ce plan pose le diagnostic. Ce qu'il faut maintenant, c'est construire quelque chose de précis autour de toi — ta morphologie, ta façon de manger, ton niveau réel — pour que chaque semaine compte vraiment.</p>
+
+    <div class="next-box">
+      <strong style="color: var(--gold2); font-size: 13px; letter-spacing: 0.05em; display: block; margin-bottom: 12px;">Ce qu'on va faire lors de notre prochain échange</strong>
+      Définir ton vrai point de départ : où en sont tes apports réels, comment est structuré ton entraînement aujourd'hui, et quels sont les ajustements prioritaires à faire immédiatement. On repart de zéro sur les bonnes bases — avec un plan qui correspond à ton corps, pas à celui de tes potes.
+    </div>
+  </div>
+</div>
+
+<footer>
+  Plan personnalisé · William · Document confidentiel
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
